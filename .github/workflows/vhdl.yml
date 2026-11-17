@@ -1,0 +1,17 @@
+name: VHDL
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ghdl/setup-ghdl@v1
+        with:
+          version: "6.0.0"
+          backend: mcode
+      - run: make test
+      - run: make synth

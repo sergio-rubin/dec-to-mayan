@@ -1,0 +1,111 @@
+# Conversor decimal a numeración maya — Tang Nano 1K
+
+Implementación VHDL para capturar un número decimal de tres cifras mediante un
+teclado matricial 4×4 y representarlo con dos discos mayas iluminados. El valor
+máximo es `400`; en ese caso se apagan ambos discos y se enciende el LED superior
+que representa la posición `20²`.
+
+## Funcionamiento
+
+1. Se introducen exactamente tres dígitos: centenas, decenas y unidades.
+2. Sólo se aceptan valores `000`–`400`.
+3. Las teclas `A`, `B`, `C`, `D` y `#` se ignoran.
+4. `*` borra las tres cifras y vuelve a la posición de centenas.
+5. Después del tercer dígito, el valor queda retenido hasta presionar `*`.
+
+Debe presionarse una sola tecla a la vez; el escáner descarta combinaciones
+simultáneas para evitar capturas ambiguas.
+
+Ejemplos:
+
+| Entrada | Disco superior | Disco inferior | LED 400 |
+|---:|---:|---:|---:|
+| `007` | 0 | 7 | apagado |
+| `365` | 18 | 5 | apagado |
+| `399` | 19 | 19 | apagado |
+| `400` | apagado | apagado | encendido |
+
+Cada dígito maya dispone de tres barras, cuatro puntos y un símbolo de cero.
+Las salidas son acumulativas: el valor 3 enciende los puntos 1–3 y el valor 15
+enciende las barras 1–3.
+
+## Estructura
+
+| Archivo | Responsabilidad |
+|---|---|
+| `src/keypad_4x4.vhd` | Escaneo, sincronización y antirrebote del teclado |
+| `src/decimal_entry.vhd` | Memoria de centenas/decenas/unidades y límite 400 |
+| `src/decimal_to_mayan.vhd` | Conversión decimal a dos dígitos base 20 |
+| `src/mayan_decoder.vhd` | Decodificación a barras, puntos y cero maya |
+| `src/dec_to_mayan_top.vhd` | Integración y reset de encendido |
+| `constraints/tang_nano_1k.cst` | Pines físicos de la Tang Nano 1K |
+| `sim/` | Pruebas unitarias y de integración |
+| `docs/diagramas_logicos/` | Diagramas lógicos legibles por módulo (SVG, PNG y PDF) |
+
+La conversión evita un divisor grande:
+
+```text
+N = 100H + 10T + U
+superior = floor(N/20) = 5H + floor(T/2)
+inferior = N mod 20 = U + 10·(T mod 2)
+```
+
+## Tarjeta objetivo
+
+- Sipeed Tang Nano 1K.
+- FPGA `GW1NZ-LV1QN48C6/I5`.
+- Reloj integrado de 27 MHz en el pin 47.
+- GPIO a 3.3 V (`LVCMOS33`).
+
+Abre `dec_to_mayan.gprj` con Gowin EDA y ejecuta **Synthesize**, **Place & Route**
+y **Program Device**. El proyecto selecciona `dec_to_mayan_top` como entidad
+superior y genera `impl/pnr/dec_to_mayan.fs`.
+
+Para programar con openFPGALoader:
+
+```bash
+make program-sram
+```
+
+Para escribir la memoria no volátil:
+
+```bash
+make program-flash
+```
+
+## Simulación
+
+Con GHDL instalado:
+
+```bash
+make test
+make synth
+```
+
+Las pruebas verifican:
+
+- los 20 símbolos mayas;
+- todos los valores de `000` a `400`;
+- captura, bloqueo de valores inválidos y reset con `*`;
+- escaneo/antirrebote del teclado;
+- integración completa para `365` y `400`.
+
+## Cableado
+
+Consulta [docs/conexion_hardware.md](docs/conexion_hardware.md) para el orden de
+las **25 señales externas**, la tabla pin por pin y la etapa MOSFET. Son 8 hilos
+del teclado y 17 salidas de iluminación. La asignación número 26 del archivo
+`.cst` es el reloj integrado de 27 MHz, por lo que no requiere cable externo.
+
+Los diagramas de compuertas están en
+[docs/diagramas_logicos/](docs/diagramas_logicos/README.md). Se separaron por
+módulo para conservar etiquetas y conexiones legibles.
+
+> **Importante:** las tiras de dos cables requieren fuente externa y un driver
+> por canal. El GPIO sólo entrega la señal lógica de 3.3 V; no debe alimentar la
+> tira ni recibir 5 V/12 V.
+
+## Referencias de la tarjeta
+
+- [Documentación oficial de Tang Nano 1K](https://en.wiki.sipeed.com/hardware/en/tang/Tang-Nano-1K/Nano-1k.html)
+- [Ejemplos y constraints oficiales de Sipeed](https://github.com/sipeed/TangNano-1K-examples)

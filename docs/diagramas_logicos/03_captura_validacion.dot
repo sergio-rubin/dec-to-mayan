@@ -1,0 +1,45 @@
+digraph captura {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.85",
+         labelloc="t", label="MODULO 2 - CAPTURA DE TRES DIGITOS Y VALIDACION 000-400",
+         fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F8FBFD", fontname="DejaVu Sans", fontsize=13, margin="0.16,0.1"];
+  edge [color="#1F5D82", penwidth=2, arrowsize=0.75, fontname="DejaVu Sans", fontsize=11];
+
+  key [shape=oval, label="key_valid\nkey_code[3:0]", fillcolor="#E7F3FF"];
+  star [label="COMPARADOR = 1110\ntecla *", fillcolor="#FFEED0"];
+  digit [label="COMPARADOR <= 9\nes_digito", fillcolor="#FFEED0"];
+  validand [label="&\nkey_valid AND es_digito", width=0.7, height=0.7, fillcolor="#DDF7E8"];
+  resetor [label=">=1\nPOR OR tecla_*", width=0.75, height=0.75, fillcolor="#FDEBED"];
+  pos [label="2 x D/Q\nPOSICION Q1 Q0\n00=H, 01=T, 10=U, 11=LISTO", fillcolor="#F2EAFE"];
+  posdec [label="DECODIFICADOR 2 A 4\nS_H, S_T, S_U, S_DONE", fillcolor="#FFF4DD"];
+  le4 [label="COMPARADOR <= 4\nvalida centenas", fillcolor="#FFEED0"];
+  h4 [label="COMPARADOR = 4\nH_es_4", fillcolor="#FFEED0"];
+  zero [label="COMPARADOR = 0\ndigito_es_0", fillcolor="#FFEED0"];
+  noth4 [label="NOT", width=0.65, height=0.65, fillcolor="#EEF2F5"];
+  allow [label=">=1\n(NOT H_es_4) OR digito_es_0", fillcolor="#DDF7E8"];
+  loadh [label="&\nLOAD_H = pulso & S_H & <=4", fillcolor="#DDF7E8"];
+  loadt [label="&\nLOAD_T = pulso & S_T & permitido", fillcolor="#DDF7E8"];
+  loadu [label="&\nLOAD_U = pulso & S_U & permitido", fillcolor="#DDF7E8"];
+  regh [label="4 x D/Q\nCENTENAS H[3:0]", fillcolor="#FDEBED"];
+  regt [label="4 x D/Q\nDECENAS T[3:0]", fillcolor="#FDEBED"];
+  regu [label="4 x D/Q\nUNIDADES U[3:0]", fillcolor="#FDEBED"];
+  next [label=">=1 + SUMADOR\nsi LOAD_H/T/U: POS = POS + 1", fillcolor="#E6F7F2"];
+  outputs [shape=oval, label="H[3:0], T[3:0], U[3:0]\ncomplete = (POS=11)", fillcolor="#E7F3FF"];
+
+  key -> star [penwidth=4]; key -> digit [penwidth=4]; key -> validand [label="key_valid"];
+  digit -> validand; star -> resetor;
+  resetor -> pos [label="CLR"]; resetor -> regh [label="CLR"];
+  resetor -> regt [label="CLR"]; resetor -> regu [label="CLR"];
+  pos -> posdec [penwidth=4]; key -> le4 [penwidth=4]; key -> zero [penwidth=4];
+  regh -> h4 [penwidth=4]; h4 -> noth4; noth4 -> allow; zero -> allow;
+  validand -> loadh; validand -> loadt; validand -> loadu;
+  posdec -> loadh [label="S_H"]; posdec -> loadt [label="S_T"]; posdec -> loadu [label="S_U"];
+  le4 -> loadh; allow -> loadt; allow -> loadu;
+  key -> regh [label="D[3:0]", penwidth=4]; key -> regt [label="D[3:0]", penwidth=4];
+  key -> regu [label="D[3:0]", penwidth=4];
+  loadh -> regh [label="EN"]; loadt -> regt [label="EN"]; loadu -> regu [label="EN"];
+  loadh -> next; loadt -> next; loadu -> next; next -> pos [label="D[1:0]", penwidth=4];
+  regh -> outputs [penwidth=4]; regt -> outputs [penwidth=4]; regu -> outputs [penwidth=4]; pos -> outputs [penwidth=4];
+}
+

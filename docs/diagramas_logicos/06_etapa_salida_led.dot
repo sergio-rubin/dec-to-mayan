@@ -1,0 +1,22 @@
+digraph salida {
+  graph [rankdir=LR, bgcolor="white", pad="0.4", nodesep="0.7", ranksep="0.9",
+         labelloc="t", label="MODULO 5 - UNA ETAPA DE POTENCIA (REPETIR 17 VECES)",
+         fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F8FBFD", fontname="DejaVu Sans", fontsize=13, margin="0.18,0.12"];
+  edge [color="#1F5D82", penwidth=2.2, arrowsize=0.8, fontname="DejaVu Sans", fontsize=11];
+
+  gpio [shape=oval, label="GPIO FPGA\n3.3 V", fillcolor="#E7F3FF"];
+  rg [label="RESISTENCIA\n220 ohm", fillcolor="#FFF4DD"];
+  gate [label="GATE\nMOSFET N logico", fillcolor="#E6F7F2"];
+  pulldown [label="10 kohm\npull-down", fillcolor="#FFF4DD"];
+  gnd [shape=oval, label="GND COMUN\nFPGA + fuente", fillcolor="#EEF2F5"];
+  mosfet [label="MOSFET N\nSOURCE -> GND\nDRAIN -> tira (-)", fillcolor="#E6F7F2"];
+  strip [label="SECCION DE TIRA LED\n(-) al DRAIN\n(+) a la fuente", fillcolor="#FDEBED"];
+  supply [shape=oval, label="FUENTE EXTERNA\n+5 V o +12 V nominal", fillcolor="#FFE8B8"];
+
+  gpio -> rg [label="senal logica"]; rg -> gate; gate -> mosfet [label="control"];
+  gate -> pulldown; pulldown -> gnd; mosfet -> gnd [label="SOURCE"];
+  strip -> mosfet [label="DRAIN / negativo"]; supply -> strip [label="positivo"];
+  supply -> gnd [label="retorno GND"];
+}

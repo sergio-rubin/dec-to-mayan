@@ -1,0 +1,44 @@
+digraph decoder {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.48", ranksep="0.75",
+         labelloc="t", label="MODULO 4 - DECODIFICADOR DE UN DIGITO MAYA (SE USA DOS VECES)",
+         fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F8FBFD", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.1"];
+  edge [color="#1F5D82", penwidth=2, arrowsize=0.7, fontname="DejaVu Sans", fontsize=10];
+
+  value [shape=oval, label="value[4:0]\n0..19", fillcolor="#E7F3FF"];
+  enable [shape=oval, label="enable = NOT is_400", fillcolor="#E7F3FF"];
+  valid [label="COMPARADOR <= 19", fillcolor="#FFEED0"];
+  en [label="&\nE = enable AND value<=19", fillcolor="#DDF7E8"];
+  ge5 [label="COMPARADOR >= 5", fillcolor="#FFEED0"];
+  ge10 [label="COMPARADOR >= 10", fillcolor="#FFEED0"];
+  ge15 [label="COMPARADOR >= 15", fillcolor="#FFEED0"];
+  ba0 [label="&\nBAR_1 = E AND >=5", fillcolor="#DDF7E8"];
+  ba1 [label="&\nBAR_2 = E AND >=10", fillcolor="#DDF7E8"];
+  ba2 [label="&\nBAR_3 = E AND >=15", fillcolor="#DDF7E8"];
+  bars [shape=oval, label="bars[2:0]", fillcolor="#FDEBED"];
+  mod [label="RESTO MODULO 5\nCOMPARADORES / LUT\nr = value mod 5", fillcolor="#FFF4DD"];
+  r1 [label="COMPARADOR r >= 1", fillcolor="#FFEED0"];
+  r2 [label="COMPARADOR r >= 2", fillcolor="#FFEED0"];
+  r3 [label="COMPARADOR r >= 3", fillcolor="#FFEED0"];
+  r4 [label="COMPARADOR r >= 4", fillcolor="#FFEED0"];
+  da0 [label="&\nDOT_1 = E AND r>=1", fillcolor="#DDF7E8"];
+  da1 [label="&\nDOT_2 = E AND r>=2", fillcolor="#DDF7E8"];
+  da2 [label="&\nDOT_3 = E AND r>=3", fillcolor="#DDF7E8"];
+  da3 [label="&\nDOT_4 = E AND r>=4", fillcolor="#DDF7E8"];
+  dots [shape=oval, label="dots[3:0]", fillcolor="#FDEBED"];
+  eq0 [label="COMPARADOR = 0", fillcolor="#FFEED0"];
+  za [label="&\nZERO = E AND value=0", fillcolor="#DDF7E8"];
+  zero [shape=oval, label="zero", fillcolor="#FDEBED"];
+
+  value -> valid [penwidth=4]; valid -> en; enable -> en;
+  value -> ge5 [penwidth=4]; value -> ge10 [penwidth=4]; value -> ge15 [penwidth=4];
+  en -> ba0; ge5 -> ba0; en -> ba1; ge10 -> ba1; en -> ba2; ge15 -> ba2;
+  ba0 -> bars; ba1 -> bars; ba2 -> bars;
+  value -> mod [penwidth=4];
+  mod -> r1 [penwidth=4]; mod -> r2 [penwidth=4]; mod -> r3 [penwidth=4]; mod -> r4 [penwidth=4];
+  en -> da0; r1 -> da0; en -> da1; r2 -> da1; en -> da2; r3 -> da2; en -> da3; r4 -> da3;
+  da0 -> dots; da1 -> dots; da2 -> dots; da3 -> dots;
+  value -> eq0 [penwidth=4]; en -> za; eq0 -> za; za -> zero;
+}
+

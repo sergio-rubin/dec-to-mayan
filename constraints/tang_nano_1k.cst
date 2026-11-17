@@ -1,0 +1,67 @@
+// Tang Nano 1K - GW1NZ-LV1QN48C6/I5
+// Total: 25 señales externas (8 teclado + 17 iluminación).
+// La asignación adicional es el reloj de 27 MHz ya integrado en la tarjeta;
+// no requiere cable externo.
+IO_LOC  "clk_27m" 47;
+IO_PORT "clk_27m" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Teclado 4x4, conector de ocho vías de la imagen.
+// 1f..4f son filas; 5c..8c son columnas.
+IO_LOC  "keypad_rows_n[0]" 24; // 1f / D11: 1 2 3 A
+IO_LOC  "keypad_rows_n[1]" 23; // 2f / D10: 4 5 6 B
+IO_LOC  "keypad_rows_n[2]" 22; // 3f / D09: 7 8 9 C
+IO_LOC  "keypad_rows_n[3]" 18; // 4f / D08: * 0 # D
+IO_PORT "keypad_rows_n[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "keypad_rows_n[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "keypad_rows_n[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "keypad_rows_n[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC  "keypad_cols_n[0]" 17; // 5c / D07: 1 4 7 *
+IO_LOC  "keypad_cols_n[1]" 16; // 6c / D06: 2 5 8 0
+IO_LOC  "keypad_cols_n[2]" 13; // 7c / D05: 3 6 9 # (comparte KEY_A)
+IO_LOC  "keypad_cols_n[3]" 44; // 8c / D04: A B C D (comparte KEY_B)
+IO_PORT "keypad_cols_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_PORT "keypad_cols_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_PORT "keypad_cols_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_PORT "keypad_cols_n[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Disco inferior (unidades base 20).
+IO_LOC  "lower_bars[0]" 15;
+IO_LOC  "lower_bars[1]" 27;
+IO_LOC  "lower_bars[2]" 28;
+IO_LOC  "lower_dots[0]" 40;
+IO_LOC  "lower_dots[1]" 41;
+IO_LOC  "lower_dots[2]" 38;
+IO_LOC  "lower_dots[3]" 39;
+IO_LOC  "lower_zero"    35;
+
+// Disco superior (veintenas base 20).
+IO_LOC  "upper_bars[0]" 34;
+IO_LOC  "upper_bars[1]" 20;
+IO_LOC  "upper_bars[2]" 19;
+IO_LOC  "upper_dots[0]" 29;
+IO_LOC  "upper_dots[1]" 30;
+IO_LOC  "upper_dots[2]" 31;
+IO_LOC  "upper_dots[3]" 9;  // comparte LED_R integrado
+IO_LOC  "upper_zero"    10; // comparte LED_B integrado
+
+// LED único de la posición 20^2; sólo se activa para el decimal 400.
+IO_LOC  "top_400" 11; // comparte LED_G integrado
+
+IO_PORT "lower_bars[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_bars[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_bars[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_dots[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_dots[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_dots[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_dots[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "lower_zero"    IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_bars[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_bars[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_bars[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_dots[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_dots[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_dots[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_dots[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "upper_zero"    IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "top_400"       IO_TYPE=LVCMOS33 DRIVE=8;

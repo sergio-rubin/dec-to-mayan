@@ -1,0 +1,9 @@
+build/
+impl/*
+!impl/project_process_config.json
+*.fs
+*.vcd
+*.ghw
+work-obj*.cf
+.idea/
+.vscode/

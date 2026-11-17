@@ -1,0 +1,37 @@
+digraph teclado {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.5", ranksep="0.75",
+         labelloc="t", label="MODULO 1 - BARRIDO, DECODIFICACION Y ANTIRREBOTE DEL TECLADO",
+         fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F8FBFD", fontname="DejaVu Sans", fontsize=13, margin="0.16,0.1"];
+  edge [color="#1F5D82", penwidth=2, arrowsize=0.75, fontname="DejaVu Sans", fontsize=11];
+
+  clk [shape=oval, label="clk 27 MHz", fillcolor="#E7F3FF"];
+  div [label="CONTADOR + COMPARADOR\n+1 / = 26 999\n\nGenera tick de fila", fillcolor="#E6F7F2"];
+  rowff [label="2 x D/Q\nrow_index[1:0]\n+1 por tick", fillcolor="#E6F7F2"];
+  dec [label="DECODIFICADOR 2 A 4\nactivo en bajo\n00 -> 1110\n01 -> 1101\n10 -> 1011\n11 -> 0111", fillcolor="#FFF4DD"];
+  rows [shape=oval, label="FILAS[3:0]_n\npines 24,23,22,18", fillcolor="#E7F3FF"];
+  cols [shape=oval, label="COLUMNAS[3:0]_n\npines 17,16,13,44", fillcolor="#E7F3FF"];
+  sync1 [label="4 x D/Q\nMETASTABILIDAD", fillcolor="#F2EAFE"];
+  sync2 [label="4 x D/Q\nSINCRONIZACION", fillcolor="#F2EAFE"];
+  onehot [label="4 COMPARADORES + OR (>=1)\n=1110 OR =1101 OR\n=1011 OR =0111\n\nEXACTAMENTE 1 COLUMNA", fillcolor="#FFEED0"];
+  colenc [label="CODIFICADOR 4 A 2\n1110->00, 1101->01\n1011->10, 0111->11", fillcolor="#FFEED0"];
+  map [label="ROM / MUX 16 A 1\n{fila,columna} -> key_code[3:0]\n\n1 2 3 A / 4 5 6 B\n7 8 9 C / * 0 # D", fillcolor="#FFF4DD"];
+  frame [label="D/Q DE TRAMA\nhas_key, multiple, code[3:0]\n\nAND: has_key & nueva\ntecla marca multiple", fillcolor="#FDEBED"];
+  same [label="COMPARADOR =\ncode_trama = candidato", fillcolor="#EEF2F5"];
+  stable [label="CONTADOR DE ESTABILIDAD\n+1 hasta 5 tramas", fillcolor="#E6F7F2"];
+  threshold [label="COMPARADOR = 5\nAND (&) con NOT held", fillcolor="#FFEED0"];
+  held [label="D/Q held\nimpide repetir mientras\nla tecla siga oprimida", fillcolor="#F2EAFE"];
+  out [shape=oval, label="key_valid (1 pulso)\nkey_code[3:0]", fillcolor="#DDF7E8"];
+
+  clk -> div; div -> rowff [label="tick_fila"];
+  rowff -> dec [label="row[1:0]", penwidth=4]; dec -> rows [penwidth=4];
+  cols -> sync1 [penwidth=4]; clk -> sync1 [style=dashed]; sync1 -> sync2 [penwidth=4];
+  sync2 -> onehot [penwidth=4]; sync2 -> colenc [penwidth=4];
+  rowff -> map [label="fila[1:0]", penwidth=4]; colenc -> map [label="col[1:0]", penwidth=4];
+  onehot -> frame [label="valida"]; map -> frame [label="codigo[3:0]", penwidth=4];
+  frame -> same [label="codigo[3:0]", penwidth=4]; same -> stable [label="igual"];
+  stable -> threshold [label="cuenta"]; held -> threshold [label="held"];
+  threshold -> held [label="SET"]; threshold -> out [label="pulso"];
+  frame -> out [label="codigo estable", penwidth=4];
+}

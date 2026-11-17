@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW1NZ-1" pn="GW1NZ-LV1QN48C6/I5">gw1nz1-015</Device>
+    <FileList>
+        <File path="src/dec_to_mayan_pkg.vhd" type="file.vhdl" enable="1"/>
+        <File path="src/keypad_4x4.vhd" type="file.vhdl" enable="1"/>
+        <File path="src/decimal_entry.vhd" type="file.vhdl" enable="1"/>
+        <File path="src/decimal_to_mayan.vhd" type="file.vhdl" enable="1"/>
+        <File path="src/mayan_decoder.vhd" type="file.vhdl" enable="1"/>
+        <File path="src/dec_to_mayan_top.vhd" type="file.vhdl" enable="1"/>
+        <File path="constraints/tang_nano_1k.cst" type="file.cst" enable="1"/>
+        <File path="constraints/tang_nano_1k.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>

@@ -1,0 +1,30 @@
+digraph arquitectura {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.65", ranksep="0.9",
+         labelloc="t", label="ARQUITECTURA COMPLETA: DECIMAL A MAYA (000-400)",
+         fontsize=24, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F7FBFF", fontname="DejaVu Sans", fontsize=14, margin="0.18,0.12"];
+  edge [color="#1F5D82", penwidth=2, arrowsize=0.8, fontname="DejaVu Sans", fontsize=12];
+
+  teclado [label="TECLADO 4x4\n8 hilos", fillcolor="#E7F3FF"];
+  scan [label="BARRIDO + ANTIRREBOTE\nkeypad_4x4\n\nSALIDA: key_valid + key_code[3:0]", fillcolor="#E6F7F2"];
+  capture [label="CAPTURA + VALIDACION\ndecimal_entry\n\n3 registros BCD: H, T, U", fillcolor="#FFF4DD"];
+  convert [label="CONVERSION BASE 20\ndecimal_to_mayan\n\nupper[4:0], lower[4:0], is_400", fillcolor="#F2EAFE"];
+  decU [label="DECODIFICADOR MAYA\nDISCO SUPERIOR\n3 barras + 4 puntos + cero", fillcolor="#FDEBED"];
+  decL [label="DECODIFICADOR MAYA\nDISCO INFERIOR\n3 barras + 4 puntos + cero", fillcolor="#FDEBED"];
+  led400 [label="SALIDA 400\n1 canal", fillcolor="#FFE8B8"];
+  driverU [label="8 DRIVERS MOSFET\nDISCO SUPERIOR", fillcolor="#EEF2F5"];
+  driverL [label="8 DRIVERS MOSFET\nDISCO INFERIOR", fillcolor="#EEF2F5"];
+  driver400 [label="1 DRIVER MOSFET\nLED 400", fillcolor="#EEF2F5"];
+
+  teclado -> scan [label="4 filas + 4 columnas"];
+  scan -> capture [label="pulso + BCD"];
+  capture -> convert [label="H[3:0], T[3:0], U[3:0]", penwidth=4];
+  convert -> decU [label="upper[4:0]", penwidth=4];
+  convert -> decL [label="lower[4:0]", penwidth=4];
+  convert -> led400 [label="is_400"];
+  decU -> driverU [label="8 señales"];
+  decL -> driverL [label="8 señales"];
+  led400 -> driver400;
+}
+

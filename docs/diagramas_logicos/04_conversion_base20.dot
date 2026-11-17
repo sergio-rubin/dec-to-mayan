@@ -1,0 +1,33 @@
+digraph conversion {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.9",
+         labelloc="t", label="MODULO 3 - CONVERSION DECIMAL A DOS DIGITOS MAYAS BASE 20",
+         fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", color="#173B57", penwidth=2,
+        fillcolor="#F8FBFD", fontname="DejaVu Sans", fontsize=13, margin="0.16,0.1"];
+  edge [color="#1F5D82", penwidth=2, arrowsize=0.75, fontname="DejaVu Sans", fontsize=11];
+
+  h [shape=oval, label="H[3:0]", fillcolor="#E7F3FF"];
+  t [shape=oval, label="T[3:0]", fillcolor="#E7F3FF"];
+  u [shape=oval, label="U[3:0]", fillcolor="#E7F3FF"];
+  sh [label="CABLEADO << 2\n4H", fillcolor="#EEF2F5"];
+  add1 [label="SUMADOR 5 bits\n4H + H = 5H", fillcolor="#E6F7F2"];
+  tshift [label="CABLEADO >> 1\nfloor(T/2) = T[3:1]", fillcolor="#EEF2F5"];
+  add2 [label="SUMADOR 5 bits\n5H + floor(T/2)", fillcolor="#E6F7F2"];
+  upper [shape=oval, label="upper_value[4:0]\n0..19", fillcolor="#DDF7E8"];
+  t0 [label="EXTRACTOR DE BIT\nT(0)", fillcolor="#EEF2F5"];
+  mux [label="MUX 2 A 1\nT(0)=0 -> 0\nT(0)=1 -> 10", fillcolor="#FFF4DD"];
+  add3 [label="SUMADOR 5 bits\nU + {0 o 10}", fillcolor="#E6F7F2"];
+  lower [shape=oval, label="lower_value[4:0]\n0..19", fillcolor="#DDF7E8"];
+  eqh [label="COMPARADOR = 4", fillcolor="#FFEED0"];
+  eqt [label="COMPARADOR = 0", fillcolor="#FFEED0"];
+  equ [label="COMPARADOR = 0", fillcolor="#FFEED0"];
+  and400 [label="&\n(H=4) AND (T=0) AND (U=0)", fillcolor="#FDEBED"];
+  is400 [shape=oval, label="is_400\nLED superior", fillcolor="#FFE8B8"];
+
+  h -> sh [penwidth=4]; h -> add1 [penwidth=4]; sh -> add1 [penwidth=4];
+  t -> tshift [penwidth=4]; add1 -> add2 [penwidth=4]; tshift -> add2 [penwidth=4]; add2 -> upper [penwidth=4];
+  t -> t0 [penwidth=4]; t0 -> mux [label="SEL"]; u -> add3 [penwidth=4]; mux -> add3 [penwidth=4]; add3 -> lower [penwidth=4];
+  h -> eqh [penwidth=4]; t -> eqt [penwidth=4]; u -> equ [penwidth=4];
+  eqh -> and400; eqt -> and400; equ -> and400; and400 -> is400;
+}
+
