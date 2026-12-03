@@ -69,10 +69,25 @@ begin
     end procedure;
   begin
     wait for 20 * C_CLK_PERIOD;
+    assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '0' and
+           upper_bars = "000" and upper_dots = "0000" and upper_zero = '0' and
+           top_400 = '0'
+      report "Las salidas se encendieron antes de introducir tres cifras"
+      severity failure;
 
     -- 365: índices de matriz 2='3', 6='6', 5='5'.
     press_matrix_key(2);
+    assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '0' and
+           upper_bars = "000" and upper_dots = "0000" and upper_zero = '0' and
+           top_400 = '0'
+      report "Se mostró un número parcial después de la centena"
+      severity failure;
     press_matrix_key(6);
+    assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '0' and
+           upper_bars = "000" and upper_dots = "0000" and upper_zero = '0' and
+           top_400 = '0'
+      report "Se mostró un número parcial después de la decena"
+      severity failure;
     press_matrix_key(5);
     assert upper_bars = "111" and upper_dots = "0111" and upper_zero = '0'
       report "El dígito superior de 365 no representa 18"
@@ -85,8 +100,19 @@ begin
       severity failure;
 
     press_matrix_key(12); -- '*'
+    assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '0' and
+           upper_bars = "000" and upper_dots = "0000" and upper_zero = '0' and
+           top_400 = '0'
+      report "La tecla * no apagó la representación anterior"
+      severity failure;
     press_matrix_key(4);  -- '4'
+    assert top_400 = '0' and lower_zero = '0' and upper_zero = '0'
+      report "La centena 4 activó 400 antes de terminar la entrada"
+      severity failure;
     press_matrix_key(13); -- '0'
+    assert top_400 = '0' and lower_zero = '0' and upper_zero = '0'
+      report "40 activó 400 antes de la última cifra"
+      severity failure;
     press_matrix_key(13); -- '0'
     assert top_400 = '1'
       report "400 no activó el LED superior"
@@ -96,6 +122,16 @@ begin
       severity failure;
     assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '0'
       report "400 no apagó el disco inferior"
+      severity failure;
+
+    press_matrix_key(12); -- '*'
+    press_matrix_key(13); -- '0'
+    press_matrix_key(13); -- '0'
+    press_matrix_key(13); -- '0'
+    assert lower_bars = "000" and lower_dots = "0000" and lower_zero = '1' and
+           upper_bars = "000" and upper_dots = "0000" and upper_zero = '1' and
+           top_400 = '0'
+      report "000 completo no mostró los dos símbolos de cero"
       severity failure;
 
     report "tb_dec_to_mayan_top: integración OK" severity note;

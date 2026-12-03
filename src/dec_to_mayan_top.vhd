@@ -47,7 +47,7 @@ architecture rtl of dec_to_mayan_top is
   signal upper_value : unsigned(4 downto 0) := (others => '0');
   signal lower_value : unsigned(4 downto 0) := (others => '0');
   signal is_400      : std_logic := '0';
-  signal disks_enable : std_logic := '1';
+  signal disks_enable : std_logic := '0';
 begin
   process (clk_27m)
   begin
@@ -99,7 +99,7 @@ begin
       is_400_o => is_400
     );
 
-  disks_enable <= not is_400;
+  disks_enable <= complete and not is_400;
 
   upper_decoder_inst : entity work.mayan_decoder
     port map (
@@ -119,5 +119,5 @@ begin
       zero_o => lower_zero
     );
 
-  top_400 <= is_400;
+  top_400 <= complete and is_400;
 end architecture;

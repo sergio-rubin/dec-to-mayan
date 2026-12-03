@@ -44,9 +44,8 @@ tiras tampoco se cuentan entre estas 25 señales lógicas.
 | 24 | `upper_zero` | Salida | Driver del cero maya del disco superior | 10 |
 | 25 | `top_400` | Salida | Driver del único LED superior (posición 400) | 11 |
 
-En cada una de las salidas 9--25, “driver” significa la resistencia de compuerta
-y el MOSFET descritos al final de este documento. **No conectes la tira LED
-directamente al pin de la FPGA.**
+En cada una de las salidas 9--25, “driver” corresponde al canal del ULN2803
+del montaje actual. **No conectes la tira LED directamente al pin de la FPGA.**
 
 ## Teclado matricial 4×4
 
@@ -91,8 +90,14 @@ las señales del prototipo.
 
 ## Etapa de potencia obligatoria
 
-Una salida FPGA sólo controla la compuerta de un transistor. No alimenta la
-tira LED.
+En el montaje actual se usan chips ULN2803. Cada salida de la FPGA va a una
+entrada del ULN2803; el cátodo del LED va a la salida correspondiente del chip.
+El ánodo va a la alimentación positiva a través de su resistencia limitadora.
+El pin GND del ULN2803 y el GND de la FPGA deben compartir referencia.
+Una salida FPGA en `1` enciende ese canal y una salida en `0` lo apaga.
+
+El circuito con MOSFET individual de abajo es una alternativa, no el cableado
+actual:
 
 ```text
 Pin FPGA ── 220 Ω ── Gate MOSFET N lógico
